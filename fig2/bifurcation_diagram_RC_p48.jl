@@ -404,7 +404,7 @@ end
 
 
 
-dim_reservoir = 200
+dim_reservoir = 400
 dim_system = 1
 beta = 5e-4
 naa = 20
