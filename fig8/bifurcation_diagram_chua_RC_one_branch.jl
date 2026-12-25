@@ -214,9 +214,7 @@ for (k, bif_param) in enumerate(bif_params_plot)
     end
 
     x_listfinal[k, :] .= vec(x_list[:, end-broadcast_shape+1:end])
-    if k == 1
-        r_list = rstate0
-    end
+    r_list[:,k] = rstate0
 
     if maximum(x_listfinal[k,:]) - minimum(x_listfinal[k,:]) < 1.0e-7
         push!(α_plot, bif_param)
@@ -236,9 +234,9 @@ x_listfinal2 = zeros(
     broadcast_shape
 )
 
-rstate0 = rstate02
+# rstate0 = rstate02
 for (k, bif_param) in enumerate(bif_params_plot)
-    
+    rstate0 = -copy(r_list[:,k])
     r_out0 = rstate0
     for j in 1:timestepss
 
